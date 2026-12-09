@@ -46,9 +46,6 @@
 
     .info-chip i { color: #4ade80; font-size: 0.75rem; }
 
-    /* ============================================================
-       SECTION LABEL
-    ============================================================ */
     .dash-section-label {
         font-size: .72rem; font-weight: 700;
         color: rgba(74,222,128,.65);
