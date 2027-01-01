@@ -14,25 +14,25 @@ use Illuminate\Validation\Rules\Password;
 class DataGuruController extends Controller
 {
     /* Semua role yang termasuk kelompok "guru" */
-    private const GURU_ROLES = ['guru_smk', 'guru_smp'];
+    private const GURU_ROLES = ['guru_smk', 'guru_mts'];
 
     /* ----------------------------------------------------------------
        SHOW REGISTER  –  Halaman pendaftaran mandiri guru
-       $jenis = 'smk' | 'smp'
+       $jenis = 'smk' | 'mts'
     ---------------------------------------------------------------- */
     public function showRegister(string $jenis = 'smk')
     {
-        $jenis = in_array(strtolower($jenis), ['smk', 'smp']) ? strtolower($jenis) : 'smk';
+        $jenis = in_array(strtolower($jenis), ['smk', 'mts']) ? strtolower($jenis) : 'smk';
         return view('register.guru', compact('jenis'));
     }
 
     /* ----------------------------------------------------------------
        REGISTER  –  Proses pendaftaran mandiri guru
-       Route menerima {jenis} = smk | smp
+       Route menerima {jenis} = smk | mts
     ---------------------------------------------------------------- */
     public function register(Request $request, string $jenis = 'smk')
     {
-        $jenis = in_array(strtolower($jenis), ['smk', 'smp']) ? strtolower($jenis) : 'smk';
+        $jenis = in_array(strtolower($jenis), ['smk', 'mts']) ? strtolower($jenis) : 'smk';
         $role  = 'guru_' . $jenis;
 
         $request->validate([
@@ -82,7 +82,7 @@ class DataGuruController extends Controller
 
     /* ----------------------------------------------------------------
        LIST  –  Partial AJAX: daftar guru (aktif / nonaktif)
-       Parameter opsional: jenis (smk|smp|all)
+       Parameter opsional: jenis (smk|mts|all)
     ---------------------------------------------------------------- */
     public function list(Request $request)
     {
@@ -407,13 +407,13 @@ class DataGuruController extends Controller
 
     /**
      * Kembalikan array roles berdasarkan jenis sekolah.
-     * $jenis = 'smk' | 'smp' | 'all'
+     * $jenis = 'smk' | 'mts' | 'all'
      */
     private function rolesForJenis(string $jenis): array
     {
         return match (strtolower($jenis)) {
             'smk'   => ['guru_smk'],
-            'smp'   => ['guru_smp'],
+            'mts'   => ['guru_mts'],
             default => self::GURU_ROLES,
         };
     }

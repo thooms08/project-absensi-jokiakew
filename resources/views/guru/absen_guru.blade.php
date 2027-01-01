@@ -562,7 +562,7 @@
     function startKamera() {
         var constraints = {
             video: {
-                facingMode: { ideal: 'environment' },   /* kamera belakang di HP */
+                facingMode: { ideal: 'user' },   /* kamera depan di HP */
                 width:  { ideal: 1280 },
                 height: { ideal: 720 },
             },

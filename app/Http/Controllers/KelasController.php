@@ -152,7 +152,7 @@ class KelasController extends Controller
     {
         $search = trim($request->get('search', ''));
         $jenis  = session('admin_jenis_sekolah', 'smk');
-        $roles  = $jenis === 'smp' ? ['guru_smp'] : ['guru_smk'];
+        $roles  = $jenis === 'mts' ? ['guru_mts'] : ['guru_smk'];
 
         /* ID guru yang sudah ada di kelas ini */
         $sudahAda = PesertaKelas::where('kelas_id', $id)->pluck('user_id');
@@ -210,7 +210,7 @@ class KelasController extends Controller
     {
         $search = trim($request->get('search', ''));
         $jenis  = session('admin_jenis_sekolah', 'smk');
-        $roles  = $jenis === 'smp' ? ['guru_smp'] : ['guru_smk'];
+        $roles  = $jenis === 'mts' ? ['guru_mts'] : ['guru_smk'];
 
         $query = User::whereIn('role', $roles);
 

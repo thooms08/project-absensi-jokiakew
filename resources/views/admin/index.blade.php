@@ -696,7 +696,7 @@
     loadDashboard();
 
     /* ================================================================
-       REAL-TIME: reload saat admin switch SMK ↔ SMP dari sidebar
+       REAL-TIME: reload saat admin switch SMK ↔ MTS dari sidebar
     ================================================================ */
     document.addEventListener('sekolahChanged', function() {
         loadDashboard();

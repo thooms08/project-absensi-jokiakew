@@ -15,7 +15,7 @@ class ProfileSekolahSeeder extends Seeder
          * Admin dapat memperbarui nama dan logo masing-masing dari halaman Profile.
          */
         DB::table('profile_sekolah')->insert([
-            'nama_sekolah' => 'Ibnu Sina (SMK & SMP)',
+            'nama_sekolah' => 'Ibnu Sina (SMK & MTS)',
             'deskripsi'    => 'Yayasan Ibnu Sina mengelola SMK dan SMP yang berkomitmen mencetak generasi terampil, berakhlak mulia, dan siap bersaing di era modern.',
             'logo'         => null,
             'no_hp'        => '+62852-1234-5678',

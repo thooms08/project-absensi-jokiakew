@@ -26,7 +26,7 @@ class AdminSekolahController extends Controller
     public function setJenis(Request $request)
     {
         $request->validate([
-            'jenis' => 'required|in:smk,smp',
+            'jenis' => 'required|in:smk,mts',
         ]);
 
         $jenis = $request->input('jenis');

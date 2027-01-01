@@ -24,17 +24,17 @@ class RoleMiddleware
 
         /*
          * Ekspansi alias role:
-         *   'guru'  → cocok dengan 'guru_smk' dan 'guru_smp'
-         *   'murid' → cocok dengan 'murid_smk' dan 'murid_smp'
+         *   'guru'  → cocok dengan 'guru_smk' dan 'guru_mts'
+         *   'murid' → cocok dengan 'murid_smk' dan 'murid_mts'
          */
         $expanded = [];
         foreach ($roles as $r) {
             if ($r === 'guru') {
                 $expanded[] = 'guru_smk';
-                $expanded[] = 'guru_smp';
+                $expanded[] = 'guru_mts';
             } elseif ($r === 'murid') {
                 $expanded[] = 'murid_smk';
-                $expanded[] = 'murid_smp';
+                $expanded[] = 'murid_mts';
             } else {
                 $expanded[] = $r;
             }

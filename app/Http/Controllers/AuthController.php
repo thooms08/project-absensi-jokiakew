@@ -146,8 +146,8 @@ class AuthController extends Controller
     {
         return match (true) {
             $role === 'admin'                          => route('admin.dashboard'),
-            in_array($role, ['guru_smk', 'guru_smp']) => route('guru.dashboard'),
-            in_array($role, ['murid_smk', 'murid_smp']) => route('murid.dashboard'),
+            in_array($role, ['guru_smk', 'guru_mts']) => route('guru.dashboard'),
+            in_array($role, ['murid_smk', 'murid_mts']) => route('murid.dashboard'),
             default => '/',
         };
     }

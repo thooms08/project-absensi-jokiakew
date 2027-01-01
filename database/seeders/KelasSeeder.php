@@ -26,17 +26,17 @@ class KelasSeeder extends Seeder
             );
         }
 
-        /* Kelas untuk SMP */
-        $kelasSMP = [
+        /* Kelas untuk MTS */
+        $kelasMTS = [
             '7-A', '7-B', '7-C', '7-D',
             '8-A', '8-B', '8-C', '8-D',
             '9-A', '9-B', '9-C', '9-D',
         ];
 
-        foreach ($kelasSMP as $nama) {
+        foreach ($kelasMTS as $nama) {
             Kelas::firstOrCreate(
-                ['nama_kelas' => $nama, 'jenis_sekolah' => 'smp'],
-                ['jenis_sekolah' => 'smp']
+                ['nama_kelas' => $nama, 'jenis_sekolah' => 'mts'],
+                ['jenis_sekolah' => 'mts']
             );
         }
     }

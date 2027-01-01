@@ -166,7 +166,7 @@ class AbsenMuridController extends Controller
         ]);
 
         $murid = \App\Models\User::where('id', $request->user_id)
-                                  ->whereIn('role', ['murid_smk', 'murid_smp'])
+                                  ->whereIn('role', ['murid_smk', 'murid_mts'])
                                   ->first();
 
         if (!$murid) {

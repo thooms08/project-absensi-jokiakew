@@ -46,24 +46,24 @@ class UserSeeder extends Seeder
         }
 
         /* ----------------------------------------------------------------
-           GURU SMP  (6 akun)
+           GURU MTS  (6 akun)
         ---------------------------------------------------------------- */
-        $guruSmp = [
-            ['ali.mustofa',     'Ali Mustofa',     'ali@smp.sch.id'],
-            ['nining.rahayu',   'Nining Rahayu',   'nining@smp.sch.id'],
-            ['teguh.wibowo',    'Teguh Wibowo',    'teguh@smp.sch.id'],
-            ['sri.wahyuni',     'Sri Wahyuni',     'sri@smp.sch.id'],
-            ['doni.prasetyo',   'Doni Prasetyo',   'doni@smp.sch.id'],
-            ['lilis.suryani',   'Lilis Suryani',   'lilis@smp.sch.id'],
+        $guruMts = [
+            ['ali.mustofa',     'Ali Mustofa',     'ali@mts.sch.id'],
+            ['nining.rahayu',   'Nining Rahayu',   'nining@mts.sch.id'],
+            ['teguh.wibowo',    'Teguh Wibowo',    'teguh@mts.sch.id'],
+            ['sri.wahyuni',     'Sri Wahyuni',     'sri@mts.sch.id'],
+            ['doni.prasetyo',   'Doni Prasetyo',   'doni@mts.sch.id'],
+            ['lilis.suryani',   'Lilis Suryani',   'lilis@mts.sch.id'],
         ];
 
-        foreach ($guruSmp as [$username, $name, $email]) {
+        foreach ($guruMts as [$username, $name, $email]) {
             User::create([
                 'username' => $username,
                 'name'     => $name,
                 'email'    => $email,
                 'password' => Hash::make('guru123'),
-                'role'     => 'guru_smp',
+                'role'     => 'guru_mts',
             ]);
         }
 
@@ -104,33 +104,33 @@ class UserSeeder extends Seeder
         }
 
         /* ----------------------------------------------------------------
-           MURID SMP  (15 akun)
+           MURID MTS  (15 akun)
         ---------------------------------------------------------------- */
-        $muridSmp = [
-            ['umar.bakri',      'Umar Bakri',      'umar@siswa.smp.sch.id'],
-            ['vina.melinda',    'Vina Melinda',    'vina@siswa.smp.sch.id'],
-            ['wahyu.setiawan',  'Wahyu Setiawan',  'wahyu@siswa.smp.sch.id'],
-            ['xena.olivia',     'Xena Olivia',     'xena@siswa.smp.sch.id'],
-            ['yogi.prasetyo',   'Yogi Prasetyo',   'yogi@siswa.smp.sch.id'],
-            ['zahra.nabilah',   'Zahra Nabilah',   'zahra@siswa.smp.sch.id'],
-            ['arif.rahman',     'Arif Rahman',     'arif@siswa.smp.sch.id'],
-            ['bella.oktavia',   'Bella Oktavia',   'bella@siswa.smp.sch.id'],
-            ['ciko.putranto',   'Ciko Putranto',   'ciko@siswa.smp.sch.id'],
-            ['devi.k',          'Devi Kusumawati', 'devi@siswa.smp.sch.id'],
-            ['evan.santoso',    'Evan Santoso',    'evan@siswa.smp.sch.id'],
-            ['fira.azzahra',    'Fira Azzahra',    'fira@siswa.smp.sch.id'],
-            ['galih.wicaksono', 'Galih Wicaksono', 'galih@siswa.smp.sch.id'],
-            ['hana.pertiwi',    'Hana Pertiwi',    'hana@siswa.smp.sch.id'],
-            ['ilham.maulana',   'Ilham Maulana',   'ilham@siswa.smp.sch.id'],
+        $muridMts = [
+            ['umar.bakri',      'Umar Bakri',      'umar@siswa.mts.sch.id'],
+            ['vina.melinda',    'Vina Melinda',    'vina@siswa.mts.sch.id'],
+            ['wahyu.setiawan',  'Wahyu Setiawan',  'wahyu@siswa.mts.sch.id'],
+            ['xena.olivia',     'Xena Olivia',     'xena@siswa.mts.sch.id'],
+            ['yogi.prasetyo',   'Yogi Prasetyo',   'yogi@siswa.mts.sch.id'],
+            ['zahra.nabilah',   'Zahra Nabilah',   'zahra@siswa.mts.sch.id'],
+            ['arif.rahman',     'Arif Rahman',     'arif@siswa.mts.sch.id'],
+            ['bella.oktavia',   'Bella Oktavia',   'bella@siswa.mts.sch.id'],
+            ['ciko.putranto',   'Ciko Putranto',   'ciko@siswa.mts.sch.id'],
+            ['devi.k',          'Devi Kusumawati', 'devi@siswa.mts.sch.id'],
+            ['evan.santoso',    'Evan Santoso',    'evan@siswa.mts.sch.id'],
+            ['fira.azzahra',    'Fira Azzahra',    'fira@siswa.mts.sch.id'],
+            ['galih.wicaksono', 'Galih Wicaksono', 'galih@siswa.mts.sch.id'],
+            ['hana.pertiwi',    'Hana Pertiwi',    'hana@siswa.mts.sch.id'],
+            ['ilham.maulana',   'Ilham Maulana',   'ilham@siswa.mts.sch.id'],
         ];
 
-        foreach ($muridSmp as [$username, $name, $email]) {
+        foreach ($muridMts as [$username, $name, $email]) {
             User::create([
                 'username' => $username,
                 'name'     => $name,
                 'email'    => $email,
                 'password' => Hash::make('murid123'),
-                'role'     => 'murid_smp',
+                'role'     => 'murid_mts',
             ]);
         }
     }

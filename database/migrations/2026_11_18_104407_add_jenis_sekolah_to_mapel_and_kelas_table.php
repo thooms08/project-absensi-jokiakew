@@ -13,12 +13,12 @@ return new class extends Migration
     {
         /* Tambah kolom jenis_sekolah ke mapel */
         Schema::table('mapel', function (Blueprint $table) {
-            $table->enum('jenis_sekolah', ['smk', 'smp'])->default('smk')->after('nama_mapel');
+            $table->enum('jenis_sekolah', ['smk', 'mts'])->default('smk')->after('nama_mapel');
         });
 
         /* Tambah kolom jenis_sekolah ke kelas */
         Schema::table('kelas', function (Blueprint $table) {
-            $table->enum('jenis_sekolah', ['smk', 'smp'])->default('smk')->after('nama_kelas');
+            $table->enum('jenis_sekolah', ['smk', 'mts'])->default('smk')->after('nama_kelas');
         });
     }
 

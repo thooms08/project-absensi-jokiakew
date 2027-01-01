@@ -843,11 +843,11 @@
                 SMK
             </button>
             <button type="button"
-                    class="school-btn {{ session('admin_jenis_sekolah', 'smk') === 'smp' ? 'active' : '' }}"
-                    id="btnSchoolSmp"
-                    data-jenis="smp"
-                    title="SMP">
-                SMP
+                    class="school-btn {{ session('admin_jenis_sekolah', 'smk') === 'mts' ? 'active' : '' }}"
+                    id="btnSchoolMts"
+                    data-jenis="mts"
+                    title="MTS">
+                MTS
             </button>
         </div>
     </div>
@@ -1130,7 +1130,7 @@
 
 <script>
 /* ================================================================
-   SCHOOL SELECTOR  –  Pilih SMK / SMP  (AJAX real-time)
+   SCHOOL SELECTOR  –  Pilih SMK / MTS  (AJAX real-time)
 ================================================================ */
 (function () {
     'use strict';

@@ -1535,11 +1535,11 @@
 
     /* ============================================================
        TOMBOL BAGIKAN TAUTAN REGISTRASI MURID
-       URL dinamis sesuai jenis sekolah aktif (SMK / SMP)
+       URL dinamis sesuai jenis sekolah aktif (SMK / MTS)
     ============================================================ */
     var REGISTER_MURID_URLS = {
         smk: '{{ route("register.murid.jenis", ["jenis" => "smk"]) }}',
-        smp: '{{ route("register.murid.jenis", ["jenis" => "smp"]) }}',
+        mts: '{{ route("register.murid.jenis", ["jenis" => "mts"]) }}',
     };
 
     function getRegisterMuridUrl() {

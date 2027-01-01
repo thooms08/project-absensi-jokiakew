@@ -12,25 +12,25 @@ use Illuminate\Validation\Rules\Password;
 class DataMuridController extends Controller
 {
     /* Semua role yang termasuk kelompok "murid" */
-    private const MURID_ROLES = ['murid_smk', 'murid_smp'];
+    private const MURID_ROLES = ['murid_smk', 'murid_mts'];
 
     /* ----------------------------------------------------------------
        SHOW REGISTER  –  Halaman pendaftaran mandiri murid
-       $jenis = 'smk' | 'smp'
+       $jenis = 'smk' | 'mts'
     ---------------------------------------------------------------- */
     public function showRegister(string $jenis = 'smk')
     {
-        $jenis = in_array(strtolower($jenis), ['smk', 'smp']) ? strtolower($jenis) : 'smk';
+        $jenis = in_array(strtolower($jenis), ['smk', 'mts']) ? strtolower($jenis) : 'smk';
         return view('register.murid', compact('jenis'));
     }
 
     /* ----------------------------------------------------------------
        REGISTER  –  Proses pendaftaran mandiri murid
-       Route menerima {jenis} = smk | smp
+       Route menerima {jenis} = smk | mts
     ---------------------------------------------------------------- */
     public function register(Request $request, string $jenis = 'smk')
     {
-        $jenis = in_array(strtolower($jenis), ['smk', 'smp']) ? strtolower($jenis) : 'smk';
+        $jenis = in_array(strtolower($jenis), ['smk', 'mts']) ? strtolower($jenis) : 'smk';
         $role  = 'murid_' . $jenis;
 
         $request->validate([
@@ -87,7 +87,7 @@ class DataMuridController extends Controller
 
     /* ----------------------------------------------------------------
        LIST  –  Partial AJAX: daftar murid (aktif / nonaktif)
-       Parameter opsional: jenis (smk|smp|all)
+       Parameter opsional: jenis (smk|mts|all)
     ---------------------------------------------------------------- */
     public function list(Request $request)
     {
@@ -338,13 +338,13 @@ class DataMuridController extends Controller
 
     /**
      * Kembalikan array roles berdasarkan jenis sekolah.
-     * $jenis = 'smk' | 'smp' | 'all'
+     * $jenis = 'smk' | 'mts' | 'all'
      */
     private function rolesForJenis(string $jenis): array
     {
         return match (strtolower($jenis)) {
             'smk'   => ['murid_smk'],
-            'smp'   => ['murid_smp'],
+            'mts'   => ['murid_mts'],
             default => self::MURID_ROLES,
         };
     }

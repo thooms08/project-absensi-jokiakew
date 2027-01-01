@@ -1811,11 +1811,11 @@
 
     /* ============================================================
        TOMBOL BAGIKAN TAUTAN REGISTRASI
-       URL dinamis sesuai jenis sekolah aktif (SMK / SMP)
+       URL dinamis sesuai jenis sekolah aktif (SMK / MTS)
     ============================================================ */
     var REGISTER_URLS = {
         smk: '{{ route("register.guru.jenis", ["jenis" => "smk"]) }}',
-        smp: '{{ route("register.guru.jenis", ["jenis" => "smp"]) }}',
+        mts: '{{ route("register.guru.jenis", ["jenis" => "mts"]) }}',
     };
 
     /* Gunakan jenis dari window (di-set oleh sidebar school selector) */

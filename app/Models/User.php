@@ -67,8 +67,8 @@ class User extends Authenticatable
        KONSTANTA ROLE
     ================================================================ */
 
-    const ROLES_GURU  = ['guru_smk', 'guru_smp'];
-    const ROLES_MURID = ['murid_smk', 'murid_smp'];
+    const ROLES_GURU  = ['guru_smk', 'guru_mts'];
+    const ROLES_MURID = ['murid_smk', 'murid_mts'];
 
     /**
      * Apakah user ini termasuk kelompok guru?
@@ -87,12 +87,12 @@ class User extends Authenticatable
     }
 
     /**
-     * Jenis sekolah dari role: 'smk' | 'smp' | null
+     * Jenis sekolah dari role: 'smk' | 'mts' | null
      */
     public function jenisSekolah(): ?string
     {
         if (str_ends_with($this->role, '_smk')) return 'smk';
-        if (str_ends_with($this->role, '_smp')) return 'smp';
+        if (str_ends_with($this->role, '_mts')) return 'mts';
         return null;
     }
 
@@ -117,7 +117,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Scope: filter berdasarkan jenis sekolah ('smk' atau 'smp').
+     * Scope: filter berdasarkan jenis sekolah ('smk' atau 'mts').
      */
     public function scopeJenisSekolah($query, string $jenis)
     {

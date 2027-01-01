@@ -41,10 +41,10 @@ Route::get('/register/guru/check-username', [DataGuruController::class, 'checkUs
 
 /* Registrasi mandiri guru per jenis sekolah  –  publik */
 Route::get('/register/guru/{jenis}',  [DataGuruController::class, 'showRegister'])
-    ->where('jenis', 'smk|smp')
+    ->where('jenis', 'smk|mts')
     ->name('register.guru.jenis');
 Route::post('/register/guru/{jenis}', [DataGuruController::class, 'register'])
-    ->where('jenis', 'smk|smp')
+    ->where('jenis', 'smk|mts')
     ->middleware('throttle:3,10')
     ->name('register.guru.jenis.post');
 
@@ -59,10 +59,10 @@ Route::get('/register/murid/check-username', [DataMuridController::class, 'check
 
 /* Registrasi mandiri murid per jenis sekolah  –  publik */
 Route::get('/register/murid/{jenis}',  [DataMuridController::class, 'showRegister'])
-    ->where('jenis', 'smk|smp')
+    ->where('jenis', 'smk|mts')
     ->name('register.murid.jenis');
 Route::post('/register/murid/{jenis}', [DataMuridController::class, 'register'])
-    ->where('jenis', 'smk|smp')
+    ->where('jenis', 'smk|mts')
     ->middleware('throttle:3,10')
     ->name('register.murid.jenis.post');
 

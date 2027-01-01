@@ -12,7 +12,7 @@ class MapelSeeder extends Seeder
      */
     public function run(): void
     {
-        /* Mata pelajaran untuk SMK dan SMP */
+        /* Mata pelajaran untuk SMK dan MTS */
         $mapelSMK = [
             'Matematika',
             'Bahasa Indonesia',
@@ -26,7 +26,7 @@ class MapelSeeder extends Seeder
             'Pemrograman',
         ];
 
-        $mapelSMP = [
+        $mapelMTS = [
             'Matematika',
             'Bahasa Indonesia',
             'Bahasa Inggris',
@@ -45,9 +45,9 @@ class MapelSeeder extends Seeder
             );
         }
 
-        foreach ($mapelSMP as $nama) {
+        foreach ($mapelMTS as $nama) {
             Mapel::firstOrCreate(
-                ['nama_mapel' => $nama, 'jenis_sekolah' => 'smp']
+                ['nama_mapel' => $nama, 'jenis_sekolah' => 'mts']
             );
         }
     }

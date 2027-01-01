@@ -108,7 +108,7 @@ class JadwalMengajarController extends Controller
         $kelas = Kelas::findOrFail($request->kelas_id);
 
         /* Ekstrak jenis sekolah dari role guru */
-        $jenisGuru = str_ends_with($guru->role, '_smp') ? 'smp' : 'smk';
+        $jenisGuru = str_ends_with($guru->role, '_mts') ? 'mts' : 'smk';
 
         if ($mapel->jenis_sekolah !== $jenisGuru || $kelas->jenis_sekolah !== $jenisGuru) {
             return response()->json([
@@ -213,7 +213,7 @@ class JadwalMengajarController extends Controller
 
         /* Validasi jenis sekolah guru */
         $guru      = User::findOrFail($request->user_id);
-        $jenisGuru = str_ends_with($guru->role, '_smp') ? 'smp' : 'smk';
+        $jenisGuru = str_ends_with($guru->role, '_mts') ? 'mts' : 'smk';
 
         $errors  = [];
         $created = 0;
@@ -407,7 +407,7 @@ class JadwalMengajarController extends Controller
     {
         /* Ambil guru dengan role yang sesuai jenis sekolah admin */
         $jenis  = session('admin_jenis_sekolah', 'smk');
-        $roles  = $jenis === 'smp' ? ['guru_smp'] : ['guru_smk'];
+        $roles  = $jenis === 'mts' ? ['guru_mts'] : ['guru_smk'];
         
         $guru  = User::whereIn('role', $roles)->orderBy('name')->get(['id', 'name', 'username']);
         
